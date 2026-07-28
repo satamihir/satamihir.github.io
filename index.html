@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihir Sata — Software Developer</title>
+<meta name="description" content="Intermediate Software Developer with 4+ years building full-stack web applications — enterprise B2B payments, AI-assisted document tooling, and reusable component libraries.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#hero">Skip to content</a>
+
+<!-- ══════════ CONTROLS ══════════ -->
+<div class="controls">
+  <button id="recruiter" class="pill" aria-pressed="false" title="Clear the lens — no animation, straight to the facts">
+    <span class="dot"></span><span class="pill-label">Recruiter mode</span>
+  </button>
+  <button id="theme" class="pill icon-pill" aria-label="Toggle lens tint (light / dark)" title="Toggle lens tint">
+    <svg viewBox="0 0 48 22" width="30" height="14" aria-hidden="true">
+      <path class="tglass" d="M2 4 h16 a2 2 0 0 1 2 2.4 l-1.6 8 a4 4 0 0 1 -4 3.4 h-6 a4 4 0 0 1 -4 -3.4 l-1.6 -8 A2 2 0 0 1 2 4 Z"/>
+      <path class="tglass" d="M46 4 h-16 a2 2 0 0 0 -2 2.4 l1.6 8 a4 4 0 0 0 4 3.4 h6 a4 4 0 0 0 4 -3.4 l1.6 -8 A2 2 0 0 0 46 4 Z"/>
+      <path class="tbridge" d="M20 6.2 Q24 3.6 28 6.2"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ══════════ ACT 0 + ACT 1 : THE SUNGLASSES ══════════ -->
+<div id="intro" aria-hidden="true">
+  <div class="stage">
+
+    <!-- the world you glimpse through the lenses -->
+    <div class="peek">
+      <div class="peek-glow"></div>
+      <div class="peek-grid"></div>
+      <div class="peek-word">MIHIR</div>
+    </div>
+
+    <!-- opaque cold-open backdrop, fades to reveal the world -->
+    <div class="backdrop"></div>
+
+    <!-- the glasses. both lens openings are real apertures: each scales about its
+         own centre, so they grow, meet, and merge into a single field of view. -->
+    <svg class="mask" viewBox="0 110 1200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="acetate" x1="0" y1="0" x2=".14" y2="1">
+          <stop offset="0"    stop-color="#7b8798"/>
+          <stop offset=".035" stop-color="#414c5d"/>
+          <stop offset=".38"  stop-color="#252d3a"/>
+          <stop offset=".84"  stop-color="#141a24"/>
+          <stop offset="1"    stop-color="#2d3644"/>
+        </linearGradient>
+        <linearGradient id="temple" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#333c4b"/>
+          <stop offset="1" stop-color="#0f141c"/>
+        </linearGradient>
+        <linearGradient id="glass" x1=".18" y1="0" x2=".72" y2="1">
+          <stop offset="0"   stop-color="#060b13"/>
+          <stop offset=".38" stop-color="#0f1d30"/>
+          <stop offset=".78" stop-color="#1b3352"/>
+          <stop offset="1"   stop-color="#2e4f74"/>
+        </linearGradient>
+        <linearGradient id="bevel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0"   stop-color="#000000" stop-opacity=".7"/>
+          <stop offset=".45" stop-color="#000000" stop-opacity=".16"/>
+          <stop offset="1"   stop-color="#9fb2ca" stop-opacity=".4"/>
+        </linearGradient>
+        <linearGradient id="browLight" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0"   stop-color="#b9c4d3" stop-opacity="0"/>
+          <stop offset=".2"  stop-color="#cfd9e6" stop-opacity=".8"/>
+          <stop offset=".5"  stop-color="#eef3f9" stop-opacity=".95"/>
+          <stop offset=".8"  stop-color="#cfd9e6" stop-opacity=".8"/>
+          <stop offset="1"   stop-color="#b9c4d3" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="sheen" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0"   stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset=".5"  stop-color="#dce8f7" stop-opacity=".6"/>
+          <stop offset="1"   stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+
+        <filter id="soften" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="6"/></filter>
+        <clipPath id="lensL"><path d="M249 236 L498 234 Q512 234 510 248 L480 448 Q477 470 455 471 L332 478 Q268 481 250 428 L231 268 Q228 240 249 236 Z"/></clipPath>
+        <clipPath id="lensR"><path d="M951 236 L702 234 Q688 234 690 248 L720 448 Q723 470 745 471 L868 478 Q932 481 950 428 L969 268 Q972 240 951 236 Z"/></clipPath>
+        <clipPath id="halfL" clipPathUnits="userSpaceOnUse"><rect x="-6000" y="-6000" width="6603" height="13000"/></clipPath>
+        <clipPath id="halfR" clipPathUnits="userSpaceOnUse"><rect x="597" y="-6000" width="6603" height="13000"/></clipPath>
+
+        <mask id="aperture" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+              x="-6000" y="-6000" width="13000" height="13000">
+          <rect x="-6000" y="-6000" width="13000" height="13000" fill="#fff"/>
+          <g class="side-l"><path d="M249 236 L498 234 Q512 234 510 248 L480 448 Q477 470 455 471 L332 478 Q268 481 250 428 L231 268 Q228 240 249 236 Z" fill="#000"/></g>
+          <g class="side-r"><path d="M951 236 L702 234 Q688 234 690 248 L720 448 Q723 470 745 471 L868 478 Q932 481 950 428 L969 268 Q972 240 951 236 Z" fill="#000"/></g>
+        </mask>
+
+        <g id="frameArt">
+          <path fill="url(#temple)" d="M208 232 L118 258 L84 288 L96 306 L130 280 L212 256 Z"/>
+          <path fill="url(#temple)" d="M992 232 L1082 258 L1116 288 L1104 306 L1070 280 L988 256 Z"/>
+          <path fill="url(#acetate)" fill-rule="evenodd" d="M215 236 Q250 205 322 201 L878 201 Q950 205 985 236 Q1005 262 1003 300 L985 422 Q973 494 900 496 L745 500 Q716 501 710 476 L704 466 L689 352 Q600 380 511 352 L496 466 L490 476 Q484 501 455 500 L300 496 Q227 494 215 422 L197 300 Q195 262 215 236 Z M530 217 L670 217 Q684 217 681 230 L660 270 Q656 282 643 282 L557 282 Q544 282 540 270 L519 230 Q516 217 530 217 Z M249 236 L498 234 Q512 234 510 248 L480 448 Q477 470 455 471 L332 478 Q268 481 250 428 L231 268 Q228 240 249 236 Z M951 236 L702 234 Q688 234 690 248 L720 448 Q723 470 745 471 L868 478 Q932 481 950 428 L969 268 Q972 240 951 236 Z"/>
+          <path fill="none" stroke="url(#bevel)" stroke-width="3.4" d="M249 236 L498 234 Q512 234 510 248 L480 448 Q477 470 455 471 L332 478 Q268 481 250 428 L231 268 Q228 240 249 236 Z"/>
+          <path fill="none" stroke="url(#bevel)" stroke-width="3.4" d="M951 236 L702 234 Q688 234 690 248 L720 448 Q723 470 745 471 L868 478 Q932 481 950 428 L969 268 Q972 240 951 236 Z"/>
+          <path fill="none" stroke="url(#bevel)" stroke-width="2.4" opacity=".85" d="M530 217 L670 217 Q684 217 681 230 L660 270 Q656 282 643 282 L557 282 Q544 282 540 270 L519 230 Q516 217 530 217 Z"/>
+          <path fill="none" stroke="url(#browLight)" stroke-width="2.6" stroke-linecap="round" opacity=".6" d="M219 232 Q252 208 323 204 L877 204 Q948 208 981 232"/>
+        </g>
+      </defs>
+
+      <!-- everything that is not lens -->
+      <rect class="cover" x="-6000" y="-6000" width="13000" height="13000" mask="url(#aperture)"/>
+
+      <g class="art">
+        <!-- the glass itself -->
+        <g class="side-l glass-fill">
+          <path d="M249 236 L498 234 Q512 234 510 248 L480 448 Q477 470 455 471 L332 478 Q268 481 250 428 L231 268 Q228 240 249 236 Z" fill="url(#glass)"/>
+          <g clip-path="url(#lensL)" filter="url(#soften)">
+            <path d="M200 520 L352 170 L420 170 L268 520 Z" fill="url(#sheen)" opacity=".15"/>
+            <path d="M300 520 L452 170 L468 170 L316 520 Z" fill="url(#sheen)" opacity=".3"/>
+          </g>
+        </g>
+        <g class="side-r glass-fill">
+          <path d="M951 236 L702 234 Q688 234 690 248 L720 448 Q723 470 745 471 L868 478 Q932 481 950 428 L969 268 Q972 240 951 236 Z" fill="url(#glass)"/>
+          <g clip-path="url(#lensR)" filter="url(#soften)">
+            <path d="M1000 520 L848 170 L780 170 L932 520 Z" fill="url(#sheen)" opacity=".15"/>
+            <path d="M900 520 L748 170 L732 170 L884 520 Z" fill="url(#sheen)" opacity=".3"/>
+          </g>
+        </g>
+
+        <!-- the frame, in two halves so the bridge clears itself once the lenses meet -->
+        <g clip-path="url(#halfL)"><g class="side-l"><use href="#frameArt"/></g></g>
+        <g clip-path="url(#halfR)"><g class="side-r"><use href="#frameArt"/></g></g>
+      </g>
+    </svg>
+
+    <!-- cold-open type -->
+    <div class="cold booting">
+      <p class="cold-line" aria-label="bright future. dark mode.">
+        <b aria-hidden="true">&gt;</b><span id="typed"></span><i class="caret" aria-hidden="true"></i>
+      </p>
+      <p class="cold-cue"><span>put them on</span><i></i></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ THE WORLD, SEEN THROUGH THE LENS ══════════ -->
+<div class="lens-frame" aria-hidden="true"><span class="sheen"></span></div>
+
+<main id="main">
+
+  <!-- ─── HERO ─── -->
+  <section id="hero" class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Kitchener, Ontario &middot; open to work</p>
+      <h1 class="name reveal">Mihir<br><span>Sata</span></h1>
+      <p class="role reveal">Intermediate Software Developer</p>
+      <p class="lede reveal">
+        Four years of building the unglamorous things that have to be right —
+        enterprise B2B payment workflows, AI-assisted document processing,
+        and component libraries other developers build on top of.
+      </p>
+      <div class="cta-row reveal">
+        <a class="btn primary" href="assets/Mihir-Sata-Resume.pdf" download>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          Download résumé
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/satamihir/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21H17.4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn ghost" id="mailbtn" href="#contact">Email me</a>
+      </div>
+    </div>
+    <div class="scroll-hint reveal" aria-hidden="true"><i></i>keep looking</div>
+  </section>
+
+  <!-- ─── THE LENS: three pillars ─── -->
+  <section id="lens" class="section">
+    <div class="wrap">
+      <p class="sec-num reveal">01 / how i see it</p>
+      <h2 class="sec-title reveal">Three things I&rsquo;m actually good at</h2>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <span class="pnum">i</span>
+          <h3>Full-stack, in both directions</h3>
+          <p>Angular, React, Vue and TypeScript on the front. C#/.NET and Node.js on the back. I don&rsquo;t hand off at the API boundary — I follow the bug wherever it went.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pnum">ii</span>
+          <h3>Payments-grade carefulness</h3>
+          <p>Nine payment workflows across invoice, supplier and banking modules. When money moves, an edge case isn&rsquo;t a ticket — it&rsquo;s someone&rsquo;s reconciliation at 4pm on a Friday.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pnum">iii</span>
+          <h3>LLMs in production, not in demos</h3>
+          <p>Wired Gemini APIs into TradeSync so users could upload and analyse 1,000+ documents at once with custom prompts, instead of opening them one by one.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TRAJECTORY ─── -->
+  <section id="trajectory" class="section">
+    <div class="wrap">
+      <p class="sec-num reveal">02 / trajectory</p>
+      <h2 class="sec-title reveal">Where the four years went</h2>
+
+      <div class="timeline">
+        <div class="spine"><span class="spine-fill"></span></div>
+
+        <article class="tl-item reveal">
+          <div class="tl-node"></div>
+          <p class="tl-date">Feb 2024 &mdash; Jun 2026</p>
+          <h3 class="tl-role">Intermediate Software Developer</h3>
+          <p class="tl-org">LBMX &middot; London, Ontario</p>
+          <ul class="tl-points">
+            <li>Shipped full-stack features across <strong>9 payment workflows</strong> on an enterprise B2B payment platform — Make Payments, Payment Batches, Received Invoices, Invoice Reconciliation, Statement of Account, Pay by Statement, Mark as Paid, Allocate Credit, Print Payment Options.</li>
+            <li>Built the Angular + TypeScript frontend for those flows: complex UI state, form validation, and dense data tables for invoice, supplier and transaction views.</li>
+            <li>Extended C#/.NET service-layer logic across <strong>5+ modules</strong> — request handlers, validation rules, and REST integrations powering core payment operations.</li>
+            <li>Integrated <strong>Gemini LLM APIs</strong> into TradeSync for AI-assisted bulk document processing at 1,000+ documents per run.</li>
+            <li>Wrote and tuned SQL Server queries to trace data discrepancies and resolve live production issues mid-feature.</li>
+          </ul>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-node"></div>
+          <p class="tl-date">May 2021 &mdash; Dec 2021</p>
+          <h3 class="tl-role">Software Engineer &mdash; Frontend</h3>
+          <p class="tl-org">Stackby.com &middot; Gujarat, India</p>
+          <ul class="tl-points">
+            <li>Built and extended <strong>8+ platform modules</strong> — Dashboard, Grid View, Kanban Board, Calendar View, Authentication, Search &amp; Filters, Notifications, User Management — in React, Redux and TypeScript.</li>
+            <li>Cut page-load time <strong>25–30%</strong> across core modules through reusable components, render optimisation, memoisation and lazy loading.</li>
+            <li>Published a private npm library of reusable UI components — forms, modals, data tables, filters, validation — adopted platform-wide.</li>
+          </ul>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-node"></div>
+          <p class="tl-date">Jun 2020 &mdash; May 2021</p>
+          <h3 class="tl-role">Software Engineer</h3>
+          <p class="tl-org">Narola Infotech Solutions &middot; Gujarat, India</p>
+          <ul class="tl-points">
+            <li>Built full-stack modules for a Traffic Simulator in Vue.js and Node.js — REST APIs for simulation scenarios, vehicle movement, routes and signal timing.</li>
+            <li>Created backend services for a Booking Management System in PHP (Laravel / CodeIgniter) and MySQL, including time-slot conflict handling.</li>
+            <li>Contributed React, TypeScript and TailwindCSS frontend modules and CRUD APIs to a payment gateway project alongside senior developers.</li>
+          </ul>
+        </article>
+
+        <article class="tl-item edu reveal">
+          <div class="tl-node"></div>
+          <p class="tl-date">Jan 2022 &mdash; Apr 2023</p>
+          <h3 class="tl-role">Post Graduate Certificate, Web Development</h3>
+          <p class="tl-org">Conestoga College &middot; Waterloo, ON &middot; GPA 3.5 / 4.0</p>
+        </article>
+
+        <article class="tl-item edu reveal">
+          <div class="tl-node"></div>
+          <p class="tl-date">Jun 2014 &mdash; Jun 2018</p>
+          <h3 class="tl-role">B.E. Computer Science Engineering</h3>
+          <p class="tl-org">Gujarat Technological University (Parul University) &middot; GPA 3.4 / 4.0</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SELECTED WORK ─── -->
+  <section id="work" class="section">
+    <div class="wrap">
+      <p class="sec-num reveal">03 / selected work</p>
+      <h2 class="sec-title reveal">Four things worth showing</h2>
+
+      <div class="cards">
+        <article class="card reveal">
+          <p class="card-tag">LBMX &middot; Angular, C#/.NET, SQL Server</p>
+          <h3>Enterprise B2B payment platform</h3>
+          <p class="card-problem">Suppliers and buyers reconciling invoices across nine different payment paths, each with its own rules.</p>
+          <p class="card-did">Delivered end-to-end features across all nine workflows and the invoice, supplier and banking modules — frontend state and validation through to .NET service logic and REST integrations.</p>
+          <p class="card-out">Core payment operations shipped and running in production.</p>
+        </article>
+
+        <article class="card reveal accent">
+          <p class="card-tag">LBMX &middot; Gemini API, TradeSync</p>
+          <h3>AI-assisted bulk document processing</h3>
+          <p class="card-problem">Users opening documents one at a time to pull out the same handful of fields.</p>
+          <p class="card-did">Integrated Gemini LLM APIs so a user can upload a batch and run a customised prompt across the whole set.</p>
+          <p class="card-out">1,000+ documents analysed in a single pass instead of individually.</p>
+        </article>
+
+        <article class="card reveal">
+          <p class="card-tag">Stackby &middot; React, Redux, TypeScript, npm</p>
+          <h3>Platform modules &amp; component library</h3>
+          <p class="card-problem">Eight modules re-implementing the same forms, modals and tables slightly differently each time.</p>
+          <p class="card-did">Built the modules, then extracted the repeated parts into a published private npm component library, and rebuilt Calendar View to share data flow with Grid View.</p>
+          <p class="card-out">25–30% faster page loads and one consistent UI vocabulary across the product.</p>
+        </article>
+
+        <article class="card reveal">
+          <p class="card-tag">Narola &middot; Vue.js, Node.js, Vuetify</p>
+          <h3>Traffic simulator</h3>
+          <p class="card-problem">Simulating vehicle movement, routes and signal timing with a UI responsive enough to watch it happen.</p>
+          <p class="card-did">Built the full stack — REST APIs for scenarios and simulation state, plus parameter input, traffic-flow monitoring and chart analytics interfaces. Chose Vuetify over Bootstrap and profiled with Lighthouse.</p>
+          <p class="card-out">Measurably faster loads and smoother interaction across all three interfaces.</p>
+        </article>
+      </div>
+
+      <!-- Add another entry by copying one <li>. The list wraps on its own, so the
+           block grows a row at a time instead of overflowing. -->
+      <div class="side-note reveal">
+        <p class="side-label">Also built</p>
+        <ul class="side-list">
+          <li><strong>FoodX</strong><span>React, Redux, MySQL, AWS</span></li>
+          <li><strong>PayFX</strong><span>React, Redux, Python, Flask</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TOOLKIT ─── -->
+  <section id="toolkit" class="section">
+    <div class="wrap">
+      <p class="sec-num reveal">04 / toolkit</p>
+      <h2 class="sec-title reveal">The spectrum</h2>
+      <p class="sec-sub reveal">No percentage bars. Here&rsquo;s what I reach for, grouped by how often I reach for it.</p>
+
+      <div class="spectrum">
+        <div class="band reveal" data-w="1">
+          <p class="band-label">Daily</p>
+          <div class="chips">
+            <span>TypeScript</span><span>JavaScript</span><span>Angular</span><span>React.js</span><span>C#</span><span>.NET</span><span>Node.js</span><span>SQL Server</span><span>Git</span>
+          </div>
+        </div>
+        <div class="band reveal" data-w="2">
+          <p class="band-label">Regularly</p>
+          <div class="chips">
+            <span>Vue.js</span><span>Next.js</span><span>Redux</span><span>Vuex</span><span>Express</span><span>REST services</span><span>SCSS</span><span>TailwindCSS</span><span>HTML5</span><span>CSS3</span><span>MongoDB</span>
+          </div>
+        </div>
+        <div class="band reveal" data-w="3">
+          <p class="band-label">In the mix</p>
+          <div class="chips">
+            <span>RabbitMQ</span><span>Firebase</span><span>AWS Amplify</span><span>Bootstrap</span><span>jQuery</span><span>Java</span><span>C++</span><span>C</span>
+          </div>
+        </div>
+        <div class="band reveal" data-w="4">
+          <p class="band-label">How the work gets run</p>
+          <div class="chips">
+            <span>Agile</span><span>Jira</span><span>Rally</span><span>TFS</span><span>Figma</span><span>GitHub</span><span>SourceTree</span><span>Claude Code</span><span>Codex</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact" class="section contact">
+    <div class="wrap">
+      <p class="sec-num reveal">05 / reach me</p>
+      <h2 class="sec-title big reveal">Take the glasses off.<br>Let&rsquo;s talk.</h2>
+      <p class="sec-sub reveal">Based in Kitchener, Ontario. Open to intermediate and senior full-stack roles, on-site or remote.</p>
+
+      <div class="reach">
+        <a class="reach-card reveal" href="https://www.linkedin.com/in/satamihir/" target="_blank" rel="noopener">
+          <span class="rk">Connect</span>
+          <span class="rv">LinkedIn</span>
+          <span class="rs">linkedin.com/in/satamihir</span>
+        </a>
+        <a class="reach-card reveal" href="assets/Mihir-Sata-Resume.pdf" download>
+          <span class="rk">Take it with you</span>
+          <span class="rv">Résumé (PDF)</span>
+          <span class="rs">One page, no surprises</span>
+        </a>
+        <a class="reach-card reveal" id="emailcard" href="#">
+          <span class="rk">Say hello</span>
+          <span class="rv">Email</span>
+          <span class="rs" id="emailtext">click to reveal</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p>Mihir Sata &middot; Kitchener, ON</p>
+      <p class="foot-note">Made with love <span class="fn-h" aria-hidden="true">&hearts;</span> and far too many late nights.</p>
+    </footer>
+  </section>
+
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
