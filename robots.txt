@@ -1,0 +1,9 @@
+# Mihir Sata — portfolio
+# The résumé PDF carries a phone number, so it is kept out of search indexes.
+# This stops well-behaved crawlers (Google, Bing). It does not stop a determined
+# scraper, and anyone who clicks "Download résumé" still gets the file.
+
+User-agent: *
+Allow: /
+Disallow: /assets/Mihir-Sata-Resume.pdf
+Disallow: /*.pdf$
