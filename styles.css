@@ -112,7 +112,7 @@ a { color: inherit; text-decoration: none; }
 .tbridge { fill: none; stroke: var(--fg-2); stroke-width: 1.6; }
 
 /* ═══════════ ACT 0 / ACT 1 — THE SUNGLASSES ═══════════ */
-#intro { height: 320vh; position: relative; z-index: 100; }
+#intro { height: 200vh; position: relative; z-index: 100; }
 .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 
 /* the world glimpsed through the lens holes */
@@ -431,7 +431,7 @@ body.plain html { scroll-behavior: auto; }
 /* ═══════════ RESPONSIVE ═══════════ */
 @media (max-width: 760px) {
   body { font-size: 16px; }
-  #intro { height: 230vh; }
+  #intro { height: 165vh; }
   .section { padding: clamp(4rem, 12vw, 5.5rem) 0; }
   .controls { top: .9rem; right: .9rem; }
   .pill { padding: .5rem .8rem; }

@@ -21,7 +21,6 @@
   /* ───────────── helpers ───────────── */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
-  function easeIn(t) { return t * t * t; }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
 
   /* ───────────── theme ───────────── */
@@ -62,14 +61,16 @@
   });
 
   /* ───────────── act 0 + act 1 ─────────────
-     the glasses resolve into focus on load (CSS), then scroll takes over:
-     p 0.00 -> 0.16   the cold-open type lifts away
-     p 0.08 -> 0.30   the backdrop lifts
-     p 0.14 -> 0.42   the blue glass clears
-     p 0.20 -> 1.00   BOTH lenses grow about their own centres. They touch at
+     the glasses resolve into focus on load (CSS), then scroll takes over. No
+     rotation — the pair simply comes straight at you and swallows the screen:
+     p 0.00 -> 0.15   the cold-open type lifts away
+     p 0.05 -> 0.35   the backdrop lifts — the world shows through the lenses
+     p 0.10 -> 0.45   the blue glass clears
+     p 0.20 -> 1.00   both lenses grow about their own centres. They touch at
                       s = 1.64 and merge into one aperture from there on.
-     p 0.20 -> 0.55   the pair drifts down so the merged aperture sits centred
-     p 0.78 -> 0.95   what is left of the frame fades out
+     p 0.20 -> 0.50   the pair drifts down so the merged aperture sits centred
+     p 0.55 -> 0.80   the frame defocuses and fades — it has passed your eyes
+     p 0.85 -> 0.98   what is left of the mask fades out, handing off to the page
   */
   var LENS_DY   = 104;    // lens centre y=356 -> visible centre y=460
   var SCALE_MAX = 4.6;
@@ -82,7 +83,7 @@
 
     // cold-open type — untouched at rest so its load-in animation can play
     if (p > 0.001) {
-      var coldOut = seg(p, 0, 0.16);
+      var coldOut = seg(p, 0, 0.15);
       cold.style.opacity = String(1 - coldOut);
       cold.style.transform = 'translateY(' + (-40 * coldOut) + 'px)';
     } else {
@@ -90,23 +91,23 @@
       cold.style.removeProperty('transform');
     }
 
-    // the backdrop lifts, then the glass clears
-    backdrop.style.opacity = String(1 - seg(p, 0.08, 0.30));
-    mask.style.setProperty('--tint-o', String(1 - seg(p, 0.14, 0.42)));
+    // the backdrop lifts, then the glass clears — the world shows through the lenses
+    backdrop.style.opacity = String(1 - seg(p, 0.05, 0.35));
+    mask.style.setProperty('--tint-o', String(1 - seg(p, 0.10, 0.45)));
 
     // both lenses come at you — exponential, so the rush reads as constant
     mask.style.setProperty('--s', String(Math.pow(SCALE_MAX, seg(p, 0.20, 1))));
-    mask.style.setProperty('--dy', (LENS_DY * easeOut(seg(p, 0.20, 0.55))) + 'px');
+    mask.style.setProperty('--dy', (LENS_DY * easeOut(seg(p, 0.20, 0.50))) + 'px');
 
     // once the lenses have merged the frame is past your eyes: it drops out of
     // focus and out of view, which also clears the sliver of bridge left at the join
-    var pass = seg(p, 0.46, 0.72);
+    var pass = seg(p, 0.55, 0.80);
     art.style.opacity = String(1 - pass);
     // the defocus is the expensive part — skip it on small screens
     if (!narrow) art.style.filter = pass > 0.02 ? 'blur(' + (pass * 18).toFixed(1) + 'px)' : '';
 
     // hand off to the world
-    mask.style.opacity = String(1 - seg(p, 0.78, 0.95));
+    mask.style.opacity = String(1 - seg(p, 0.85, 0.98));
 
     if (p > 0.42) body.classList.add('entered');
     else body.classList.remove('entered');
