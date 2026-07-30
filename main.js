@@ -9,6 +9,8 @@
   var intro  = document.getElementById('intro');
   var mask   = document.querySelector('.mask');
   var art    = document.querySelector('.art');
+  var poseFront = document.querySelector('.pose-front');
+  var poseTurn  = document.querySelector('.pose-turn');
   var backdrop = document.querySelector('.backdrop');
   var cold   = document.querySelector('.cold');
   var sheen  = document.querySelector('.lens-frame .sheen');
@@ -61,16 +63,19 @@
   });
 
   /* ───────────── act 0 + act 1 ─────────────
-     the glasses resolve into focus on load (CSS), then scroll takes over. No
-     rotation — the pair simply comes straight at you and swallows the screen:
+     the glasses resolve into focus on load (CSS), then scroll takes over:
      p 0.00 -> 0.15   the cold-open type lifts away
-     p 0.05 -> 0.35   the backdrop lifts — the world shows through the lenses
-     p 0.10 -> 0.45   the blue glass clears
-     p 0.20 -> 1.00   both lenses grow about their own centres. They touch at
-                      s = 1.64 and merge into one aperture from there on.
-     p 0.20 -> 0.50   the pair drifts down so the merged aperture sits centred
-     p 0.55 -> 0.80   the frame defocuses and fades — it has passed your eyes
-     p 0.85 -> 0.98   what is left of the mask fades out, handing off to the page
+     p 0.06 -> 0.26   FRAME 1 -> FRAME 2: pose-front crossfades to pose-turn, once,
+                      and stays there — no fading back. Plain opacity, not a 3D
+                      transform, so it can't collapse edge-on or get stuck.
+     p 0.20 -> 0.44   the backdrop lifts — the world shows through the lenses
+     p 0.26 -> 0.54   the blue glass clears
+     p 0.40 -> 1.00   both lenses grow about their own centres. pose-turn carries
+                      the same .side-l/.side-r classes as pose-front, so THIS is
+                      the pose that grows and merges — no hand-off back to frame 1.
+     p 0.40 -> 0.68   the pair drifts down so the merged aperture sits centred
+     p 0.70 -> 0.90   the frame defocuses and fades — it has passed your eyes
+     p 0.92 -> 0.99   what is left of the mask fades out, handing off to the page
   */
   var LENS_DY   = 104;    // lens centre y=356 -> visible centre y=460
   var SCALE_MAX = 4.6;
@@ -91,25 +96,30 @@
       cold.style.removeProperty('transform');
     }
 
+    // frame 1 -> frame 2, once. No return trip.
+    var turnO = seg(p, 0.06, 0.26);
+    poseTurn.style.opacity = turnO.toFixed(3);
+    poseFront.style.opacity = (1 - turnO).toFixed(3);
+
     // the backdrop lifts, then the glass clears — the world shows through the lenses
-    backdrop.style.opacity = String(1 - seg(p, 0.05, 0.35));
-    mask.style.setProperty('--tint-o', String(1 - seg(p, 0.10, 0.45)));
+    backdrop.style.opacity = String(1 - seg(p, 0.20, 0.44));
+    mask.style.setProperty('--tint-o', String(1 - seg(p, 0.26, 0.54)));
 
     // both lenses come at you — exponential, so the rush reads as constant
-    mask.style.setProperty('--s', String(Math.pow(SCALE_MAX, seg(p, 0.20, 1))));
-    mask.style.setProperty('--dy', (LENS_DY * easeOut(seg(p, 0.20, 0.50))) + 'px');
+    mask.style.setProperty('--s', String(Math.pow(SCALE_MAX, seg(p, 0.40, 1))));
+    mask.style.setProperty('--dy', (LENS_DY * easeOut(seg(p, 0.40, 0.68))) + 'px');
 
     // once the lenses have merged the frame is past your eyes: it drops out of
     // focus and out of view, which also clears the sliver of bridge left at the join
-    var pass = seg(p, 0.55, 0.80);
+    var pass = seg(p, 0.70, 0.90);
     art.style.opacity = String(1 - pass);
     // the defocus is the expensive part — skip it on small screens
     if (!narrow) art.style.filter = pass > 0.02 ? 'blur(' + (pass * 18).toFixed(1) + 'px)' : '';
 
     // hand off to the world
-    mask.style.opacity = String(1 - seg(p, 0.85, 0.98));
+    mask.style.opacity = String(1 - seg(p, 0.92, 0.99));
 
-    if (p > 0.42) body.classList.add('entered');
+    if (p > 0.60) body.classList.add('entered');
     else body.classList.remove('entered');
 
     intro.style.pointerEvents = p >= 1 ? 'none' : '';

@@ -163,6 +163,14 @@ a { color: inherit; text-decoration: none; }
 /* the glass clears as you put them on */
 .glass-fill { fill-opacity: var(--tint-o, 1); }
 
+/* "put them on": pose-turn (a hand-drawn 3/4 angle, referencing the reference
+   photos — wide near lens, compressed far lens, one long temple with a hinge)
+   crossfades in over pose-front and back out again, early in the scroll and
+   well before the lenses start growing. Plain opacity, no 3D transform — it
+   can't collapse edge-on or desync the way a spun flat plane can. */
+.pose-front { opacity: 1; }
+.pose-turn  { opacity: var(--turn-o, 0); }
+
 /* no stroke-on animation — the glasses simply resolve into focus */
 .art { animation: settle 1.9s cubic-bezier(.16,.84,.28,1) .2s backwards; }
 @keyframes settle {
