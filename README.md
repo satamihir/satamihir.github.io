@@ -1,7 +1,17 @@
-# Mihir's World — portfolio
+# Mihir Sata — portfolio
 
-A single-page portfolio where the whole site is viewed *through* a pair of sunglasses.
-No framework, no build step, no dependencies.
+Live at **[satamihir.github.io](https://satamihir.github.io)**
+
+A single-page portfolio viewed *through* a pair of sunglasses — scroll and they come
+to your face, turn, and open into the site.
+
+## Stack
+
+Plain HTML, CSS and vanilla JavaScript. No framework, no bundler, nothing to
+`npm install`. The sunglasses are hand-authored inline SVG — not an icon library, not
+an exported illustration. Fonts (IBM Plex Mono / IBM Plex Sans) load from Google
+Fonts; everything else is self-contained. Hosted on GitHub Pages, served as static
+files straight from `main` — no server, no database, no build step.
 
 ## Run it locally
 
@@ -20,101 +30,91 @@ Then open http://localhost:4321
 | `main.js` | Scroll choreography, theme + recruiter mode, email reveal |
 | `assets/Mihir-Sata-Resume.pdf` | The downloadable résumé |
 | `serve.py` | Local static server for previewing |
+| `robots.txt`, `.nojekyll`, `_headers` | Deploy config — see [Deploying](#deploying) |
 
 ## How the intro works
 
 `#intro` is a 320vh tall scroll spacer with a `position: sticky` stage inside it.
+Scroll position 0 → 1 across that spacer drives everything:
+
+1. **0.00 → 0.15** — the cold-open type lifts away.
+2. **0.06 → 0.26** — the glasses turn from facing you to facing away, once, and
+   stay there.
+3. **0.20 → 0.44** — the opaque backdrop lifts.
+4. **0.26 → 0.54** — the blue glass clears (`--tint-o`).
+5. **0.40 → 1.00** — both lenses grow about their own centres and merge into one
+   aperture around 1.64×, revealing the page behind them.
+6. **0.70 → 0.90** — the frame defocuses and fades — it has passed your eyes.
+7. **0.92 → 0.99** — the remaining mask fades, handing off to the page.
 
 The glasses are a rendered SVG — gradient acetate, gradient glass, a bevel where the
-glass meets the rim, a specular sweep blurred by an `feGaussianBlur`, and a highlight
-running the top of the brow. There is no stroke-on animation; on load the whole thing
-simply resolves out of a blur (`@keyframes settle`).
-
-**Both lens openings are real apertures.** Each one scales about *its own* centre
-(`.side-l` origin `370 356`, `.side-r` origin `830 356`), so as they grow they converge
-without being told to: the inner edges meet at about **1.64x** and from there the two
-holes overlap into a single field of view. JS sets `--s` and `--dy` on the `.mask`
-element; those custom properties inherit everywhere, including into the `<mask>` that
-punches `.cover`, so the glass, the frame and the aperture stay locked together.
-
-The frame is drawn twice, each copy clipped to its own half of the screen. That is what
-makes the nose bridge remove itself: once the apertures pass the centre line, the bridge
-geometry falls outside its own clip and disappears with no extra bookkeeping.
-
-Scroll position 0 -> 1 across the spacer drives:
-
-1. **0.00 -> 0.16** — the cold-open type lifts away.
-2. **0.08 -> 0.30** — the opaque backdrop lifts.
-3. **0.14 -> 0.42** — the blue glass clears (`--tint-o`).
-4. **0.20 -> 1.00** — both lenses come at you, `pow(4.6, t)`.
-5. **0.46 -> 0.72** — the frame is past your eyes: it defocuses and fades out.
-6. **0.78 -> 0.95** — the remaining mask fades, handing off to the page.
+glass meets the rim, a specular sweep blurred by `feGaussianBlur`. Both lens openings
+are real apertures: each scales about its *own* centre (`.side-l` origin `370 356`,
+`.side-r` origin `830 356`), so they converge without being told to. The frame is
+drawn twice, each copy clipped to its own half of the screen — that's what makes the
+nose bridge remove itself as the apertures cross the centre line.
 
 The defocus blur is skipped under 760px wide.
 
 ## Editing the content
 
-Everything is plain HTML in `index.html`. Sections are marked with comment banners
-(`─── TRAJECTORY ───` etc.).
+Everything is plain HTML in `index.html`, in comment-banner sections
+(`─── TRAJECTORY ───` etc). Nothing on the page is a fixed-height box, so adding
+content grows the layout instead of breaking it:
 
-Nothing on the page is a fixed-height box, so adding content grows the layout instead of
-breaking it:
-
-- **A job** — copy an `<article class="tl-item">`. The timeline spine and the light that
-  fills it are measured from the container, so they extend on their own.
+- **A job** — copy an `<article class="tl-item">`.
 - **A project** — copy an `<article class="card">`. The grid is
-  `repeat(auto-fit, minmax(320px, 1fr))`, so a 5th card starts a new row by itself.
-  (Verified: 5 cards flow to 3 rows on desktop, 1 per row on mobile.)
-- **An "also built" entry** — copy an `<li>` inside `.side-list`. It is a wrapping flex
-  row, so entries reflow to a new line rather than overflowing.
+  `repeat(auto-fit, minmax(320px, 1fr))`, so a 5th card starts its own row.
+- **An "also built" entry** — copy an `<li>` inside `.side-list`.
 - **A skill** — add a `<span>` inside the relevant `.chips`.
 
 ## Vertical rhythm
 
-Section padding is `clamp(4.5rem, 8vw, 7rem)` rather than a fixed value, so the spacing
-between sections scales with the viewport — roughly 76px on a laptop, 64px on a phone,
-112px on a large display. It used to be a flat `12rem` (192px a side, 384px between any
-two sections), which left a lot of dead space under short sections. If you want the page
-airier or tighter, that one `clamp()` on `.section` controls the whole document.
+Section padding is `clamp(4.5rem, 8vw, 7rem)`, not a fixed value, so spacing scales
+with the viewport instead of leaving dead space under short sections. One `clamp()`
+on `.section` controls the whole document.
 
 ## Theming and type
 
-Both palettes are lifted off the glasses themselves — the acetate greys, the glass navy
-and the pale steel of the specular highlight. There is no warm colour anywhere on the
-page; `--accent` is the same blue that lights the lens. Dark = tinted lenses,
-light = clear. The choice persists in `localStorage`.
+Both palettes are lifted off the glasses themselves — the acetate greys, the glass
+navy, the pale steel of the specular highlight. `--accent` is the same blue that
+lights the lens. Dark = tinted lenses, light = clear; the choice persists in
+`localStorage`.
 
-Type is a two-face system from one superfamily. **IBM Plex Mono** (`--mono`) is the
-default and carries the voice: every heading, name, date, label, section number, tech
-chip, button and URL. **IBM Plex Sans** (`--sans`) is used *only* for running prose —
-`.lede`, `.sec-sub`, `.pillar p`, `.tl-points li`, `.card p:not(.card-tag)`,
-`.side-note` — because mono is tiring over a long paragraph. That single rule sits at
-the top of `styles.css`; delete it and the site is 100% mono again.
-The cold-open line is typed a character at a time by `typeLine()` in `main.js` with an
-uneven cadence and a pause on the full stops; the block caret next to it is CSS
-(`@keyframes blink`). To change the line, edit `LINE` in `main.js` and the matching
-`aria-label` on `.cold-line` in `index.html`.
+Type is two faces from one superfamily: **IBM Plex Mono** (`--mono`) carries every
+heading, label, date and button; **IBM Plex Sans** (`--sans`) is used only for
+running prose, because mono is tiring over a long paragraph. The cold-open line is
+typed a character at a time by `typeLine()` in `main.js`, with a block caret in CSS.
 
 ## Recruiter mode
 
-`body.plain` skips the intro, drops the lens chrome, disables all scroll animation and
-tightens spacing. It's also applied automatically when the visitor has
-`prefers-reduced-motion: reduce` set.
+`body.plain` skips the intro, drops the lens chrome, and disables scroll animation.
+Applied automatically when the visitor has `prefers-reduced-motion: reduce` set.
 
 ## Deploying
 
-It's static — drag the folder into Netlify, or:
+Live on **GitHub Pages**, deployed from `main` / `/ (root)`. To push an update:
 
 ```bash
-npx vercel deploy --prod mihir-portfolio
+git add -A && git commit -m "your message" && git push
 ```
 
-For GitHub Pages, push the folder contents to a repo and enable Pages on the root.
+Pages rebuilds automatically within a minute or two.
 
-## Before you publish
+- `.nojekyll` — Pages runs Jekyll by default, which deletes any file starting with
+  `_` (including `_headers`). This file turns that off, so files serve verbatim.
+- `robots.txt` — keeps the résumé PDF out of Google/Bing search results (it contains
+  a phone number that isn't published anywhere else on the site).
+- `_headers` — a real `noindex` header for the PDF. Inert on GitHub Pages, which
+  can't send custom headers, but takes effect immediately if this ever moves to
+  Netlify or Cloudflare Pages.
 
-- The phone number from the résumé PDF is **not** on the page — only the LinkedIn
-  profile and an email that is assembled in JS and revealed on click, to keep
-  scrapers off it. Add the phone to the contact section if you want it public.
-- `assets/Mihir-Sata-Resume.pdf` is the file recruiters download. Replace it in place
-  whenever you update the résumé; the filename is referenced twice in `index.html`.
+To deploy elsewhere instead, the whole folder is static — drag it into
+[Netlify Drop](https://app.netlify.com/drop), or `npx vercel deploy --prod`.
+
+## Privacy
+
+The phone number from the résumé PDF is not printed anywhere else on the page —
+contact is LinkedIn, or an email address assembled in JS and only revealed on
+click, to keep it off scraper lists. `robots.txt` keeps the PDF itself out of search
+indexes; anyone who clicks *Download résumé* still gets it, by design.
