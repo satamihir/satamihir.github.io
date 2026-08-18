@@ -13,5 +13,4 @@ JavaScript — no framework, no build step, no dependencies.
 | `index.html` | All content and markup |
 | `styles.css` | Styling and theming |
 | `main.js` | Scroll animation and interactions |
-| `assets/Mihir-Sata-Resume.pdf` | Downloadable résumé |
 | `serve.py` | Local server for previewing |
