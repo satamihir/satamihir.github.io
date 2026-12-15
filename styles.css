@@ -42,7 +42,7 @@
 
 /* Mono is the voice of the site, but it is hard work over a long paragraph, so the
    running prose — and only the running prose — is set in its companion sans. */
-.lede, .sec-sub, .pillar p, .tl-points li, .card p:not(.card-tag), .side-list li {
+.lede, .sec-sub, .pillar p, .tl-sum, .tl-points li, .card p:not(.card-tag), .side-list li {
   font-family: var(--sans);
   letter-spacing: .002em;
 }
@@ -334,6 +334,9 @@ main { position: relative; z-index: 10; }
 .tl-date { display: block; margin-bottom: .7rem; color: var(--accent); }
 .tl-role { font-size: 1.14rem; font-weight: 500; letter-spacing: -.02em; margin-bottom: .3rem; }
 .tl-org { color: var(--fg-3); font-size: .92rem; margin-bottom: 1.3rem; }
+.tl-org:has(+ .tl-sum) { margin-bottom: .7rem; }
+.tl-sum { color: var(--fg-2); font-size: 1rem; line-height: 1.72; max-width: 68ch; margin-bottom: 1.1rem; }
+.tl-sum strong { color: var(--fg); font-weight: 500; }
 .tl-points { list-style: none; display: grid; gap: .85rem; max-width: 68ch; }
 .tl-points li { position: relative; padding-left: 1.3rem; color: var(--fg-2); font-size: 1rem; line-height: 1.72; }
 .tl-points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--accent); }

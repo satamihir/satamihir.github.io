@@ -206,7 +206,7 @@
   }
 
   /* ───────────── email, revealed on click (spam-shy) ───────────── */
-  var user = 'mihirs.sata21';
+  var user = 'mihirsata03';
   var host = 'gmail.com';
   var addr = user + '@' + host;
   var emailCard = document.getElementById('emailcard');
